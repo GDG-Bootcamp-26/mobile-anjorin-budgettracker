@@ -1,95 +1,97 @@
 # Student Budget Tracker
 
-**Student:** Abdul-Barr Anjorin
+> Student Budget Tracker is a Flutter mobile application designed to help university students manage their finances by recording daily expenses, setting budgets, monitoring spending habits, and tracking their remaining balance.
 
-**Project:** Project 4 - Student Budget Tracker
+## Project Overview
 
-**Technology:** Flutter and Dart
+- **Author:** Abdul-barr Anjorin
+- **GitHub username:** Anjorin-Ayinde
+- **Track:** Mobile (Flutter)
+- **Status:** Complete
 
-## Overview
+## Problem Statement
 
-Student Budget Tracker is a mobile application designed to
-help university students manage their spending.
+Many university students struggle to manage their finances due to poor expense tracking and budgeting habits. This can lead to overspending and difficulties managing limited financial resources.
 
-The application allows students to record daily expenses,
-organize spending into categories, set a budget, and monitor
-their remaining balance.
+Student Budget Tracker provides a simple solution by allowing students to record their expenses, monitor their spending, and manage their budgets effectively.
+
+## Project Objectives
+
+- Help university students track their daily expenses.
+- Encourage responsible spending habits.
+- Allow students to set weekly and monthly budgets.
+- Provide clear summaries of spending and remaining balances.
 
 ## Features
 
-- View total expenses.
-- Set a weekly or monthly budget.
-- Calculate the remaining budget automatically.
-- Record expenses with descriptions, amounts, categories,
-  and dates.
-- View recent expenses.
+- Add and record daily expenses.
+- Categorise expenses into different categories.
 - View all recorded expenses.
-- Organize spending into six predefined categories.
-- Display a message when spending reaches or exceeds
-  the budget.
-- Validate expense descriptions and amounts.
+- Monitor total spending.
+- Set and manage weekly or monthly budgets.
+- View remaining budget.
+- Track spending through budget progress indicators.
 
-## Expense Categories
-
-- Food
-- Transportation
-- Mobile Data
-- Academic Materials
-- Personal Expenses
-- Other
-
-## Technologies Used
+## Technologies and Tools
 
 - Flutter
 - Dart
-- Material Design
+- Visual Studio Code
+- Android Studio
+- Git and GitHub
 
 ## Project Structure
 
-The application source code is located in the `lib` folder.
+```text
+student_budget_tracker/
+├── lib/
+│   ├── data/
+│   │   └── expense_categories.dart
+│   ├── models/
+│   │   └── expense.dart
+│   ├── screens/
+│   │   ├── add_expense_screen.dart
+│   │   ├── all_expense_screen.dart
+│   │   ├── budget_screen.dart
+│   │   └── home_screen.dart
+│   ├── utils/
+│   │   └── app_theme.dart
+│   ├── widgets/
+│   │   ├── budget_progress.dart
+│   │   ├── expense_tile.dart
+│   │   └── summary_card.dart
+│   └── main.dart
+├── test/
+├── android/
+├── ios/
+├── web/
+├── windows/
+├── linux/
+├── macos/
+├── pubspec.yaml
+└── README.md
+```
 
-- `main.dart`: Application entry point and shared state.
-- `models/expense.dart`: Expense model and calculation helpers.
-- `data/expense_categories.dart`: Expense category definitions.
-- `screens/`: Application screens.
-- `widgets/`: Reusable interface components.
-- `utils/app_theme.dart`: Application theme.
+## Installation and Setup
 
-## Setup Instructions
+### Requirements
+- Flutter SDK 
+- Dart SDK
+- Visual Studio Code
+- Andriod Studio
+- Andriod Emulator or Physical Andriod device
 
-1. Install Flutter and configure the Flutter development
-   environment.
-2. Clone or download the project source code.
-3. Open a terminal in the project directory.
-4. Run:
-
+### Run the app
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/GDG-Bootcamp-26/mobile-anjorin-budgettracker.git
+   cd mobile-anjorin-budgettracker
+   ```
+2. Install dependencies:
+   ```bash
    flutter pub get
-
-5. Start an available emulator or connect a device.
-6. Run:
-
+   ```
+3. Start an emulator or connect a device, then run:
+   ```bash
    flutter run
-
-## Data Storage
-
-The current implementation stores expenses and budget
-settings in memory.
-
-Data is reset when the application is restarted.
-
-No backend or database is required for this version.
-
-## Budget Calculation
-
-Remaining budget is calculated by subtracting the total
-expenses recorded within the selected budget period from
-the budget amount.
-
-## Future Improvements
-
-- Local data persistence.
-- Spending charts.
-- Savings goals.
-- Automated notifications.
-
-These features are outside the scope of the current MVP.
+   ```
