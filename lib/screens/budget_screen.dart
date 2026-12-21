@@ -132,7 +132,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
             ),
             const SizedBox(height: 10),
             DropdownButtonFormField<BudgetPeriod>(
-              value: _selectedPeriod,
+              initialValue: _selectedPeriod,
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.calendar_month),
               ),
