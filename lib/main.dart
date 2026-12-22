@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'models/expense.dart';
 import 'screens/add_expense_screen.dart';
 import 'screens/all_expense_screen.dart';
 import 'screens/budget_screen.dart';
 import 'screens/home_screen.dart';
+import 'services/storage_service.dart';
+import 'services/update_service.dart';
 import 'utils/app_theme.dart';
 
 void main() {
@@ -40,6 +43,96 @@ class _BudgetTrackerRootState extends State<BudgetTrackerRoot> {
 
   final List<Expense> _expenses = [];
 
+  bool _isLoading = true;
+  bool _hasCheckedForUpdate = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedData();
+  }
+
+  // Load previously saved information
+  Future<void> _loadSavedData() async {
+    final savedExpenses = await StorageService.loadExpenses();
+    final savedBudget = await StorageService.loadBudget();
+    final savedPeriod = await StorageService.loadBudgetPeriod();
+
+    if (!mounted) return;
+
+    setState(() {
+      _expenses.addAll(savedExpenses);
+      _budget = savedBudget;
+      _budgetPeriod = savedPeriod;
+      _isLoading = false;
+    });
+
+    _checkForUpdates();
+  }
+
+  // Check for a newer app version
+  Future<void> _checkForUpdates() async {
+    if (_hasCheckedForUpdate) return;
+
+    _hasCheckedForUpdate = true;
+
+    final update = await UpdateService.checkForUpdate();
+
+    if (!mounted || update == null) return;
+
+    _showUpdateDialog(update);
+  }
+
+  // Show update notification
+  void _showUpdateDialog(Map<String, String> update) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('🎉 Update Available!'),
+          content: Text(
+            'A new version of Student Budget Tracker is available.\n\n'
+            'Current version: ${update['currentVersion']}\n'
+            'Latest version: ${update['latestVersion']}\n\n'
+            'Update now to enjoy the latest improvements.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+              },
+              child: const Text('Later'),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                final uri = Uri.parse(update['downloadUrl']!);
+
+                final launched = await launchUrl(
+                  uri,
+                  mode: LaunchMode.externalApplication,
+                );
+
+                if (dialogContext.mounted) {
+                  Navigator.pop(dialogContext);
+                }
+
+                if (!launched && mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Could not open the download page.'),
+                    ),
+                  );
+                }
+              },
+              child: const Text('Download Update'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   Future<void> _openAddExpense() async {
     final expense = await Navigator.push<Expense>(
       context,
@@ -54,6 +147,10 @@ class _BudgetTrackerRootState extends State<BudgetTrackerRoot> {
       setState(() {
         _expenses.add(expense);
       });
+
+      await StorageService.saveExpenses(_expenses);
+
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -87,6 +184,9 @@ class _BudgetTrackerRootState extends State<BudgetTrackerRoot> {
               _budget = amount;
               _budgetPeriod = period;
             });
+
+            StorageService.saveBudget(amount);
+            StorageService.saveBudgetPeriod(period);
           },
         ),
       ),
@@ -95,6 +195,14 @@ class _BudgetTrackerRootState extends State<BudgetTrackerRoot> {
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading) {
+      return const Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(),
+        ),
+      );
+    }
+
     return HomeScreen(
       expenses: _expenses,
       budget: _budget,

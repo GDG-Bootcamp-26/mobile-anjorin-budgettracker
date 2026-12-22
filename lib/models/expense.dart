@@ -28,6 +28,28 @@ class Expense {
     required this.category,
     required this.date,
   });
+
+  // Convert expense to JSON for storage
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'description': description,
+      'amount': amount,
+      'category': category,
+      'date': date.toIso8601String(),
+    };
+  }
+
+  // Recreate expense from stored JSON
+  factory Expense.fromJson(Map<String, dynamic> json) {
+    return Expense(
+      id: json['id'],
+      description: json['description'],
+      amount: (json['amount'] as num).toDouble(),
+      category: json['category'],
+      date: DateTime.parse(json['date']),
+    );
+  }
 }
 
 List<Expense> filterExpensesForPeriod(
